@@ -1,6 +1,6 @@
 /* 從這台瀏覽器匯出衣服圖片(唯讀,不啟動遊戲、不碰雲端)。
    在遊戲網址下任何一個不會啟動遊戲的頁面(例如 /K-POP-Idol-Game/version.js)的主控台貼上整份,再執行:
-     await galPlan()                     看有幾張、多大、哪些不在這台
+     await galPlan()                     看有幾張、多大、哪些不在這台(會讀全部的圖,很慢,會拖慢瀏覽器,少用)
      await galExport({codes:["LOOK-…"]}) 只匯出這幾套
      await galExport({skip:編號集合,part:1})  匯出還沒進圖庫的,一包約 45 MB,從第 1 包開始
    每一張都重算編號,對不上的不放進去。 */
