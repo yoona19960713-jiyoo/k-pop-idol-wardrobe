@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """把遊戲匯出的圖片包加進圖庫:python3 -I tools/add.py 圖片包.zip …
 每一張都重算編號,對不上就整包不加。已經有的跳過。最後重寫 index.txt。
-髮型補圖放在 ZIP 裡的 bare/<衣服圖編號前 6 碼>.webp,會另外記進 bare.txt。
+髮型補圖放在 ZIP 裡的 bare/<衣服圖編號前 12 碼>.webp,會另外記進 bare.txt。
 一站最多放到 900 MB(GitHub Pages 上限 1 GB),超過就不加:開下一站 k-pop-idol-wardrobe-2…(檔案格式一樣,tools 整個複製過去),
 再把站名加進第一站的 sites.txt。"""
 import base64, hashlib, os, re, sys, zipfile
@@ -13,7 +13,7 @@ new, bare = {}, {}
 for p in sys.argv[1:]:
     with zipfile.ZipFile(p) as z:
         for n in z.namelist():
-            if b := re.fullmatch(r"bare/([0-9a-f]{6})\.webp", n):
+            if b := re.fullmatch(r"bare/([0-9a-f]{12})\.webp", n):
                 d = z.read(n); h = hashlib.sha256(f"data:image/webp;base64,{base64.b64encode(d).decode()}".encode()).hexdigest()[:32]; new[h, "webp"] = d; bare[b[1]] = h; continue
             m = re.fullmatch(r"([0-9a-f]{32})\.(webp|png|jpg)", n)
             if not m: sys.exit(f"{p}:看不懂的檔名 {n}")

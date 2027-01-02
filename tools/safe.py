@@ -14,7 +14,7 @@ index = set(open(os.path.join(ROOT, "index.txt")).read().split("\n"))
 for p in sys.argv[1:]:
     with zipfile.ZipFile(p) as z:
         for n in z.namelist():
-            if re.fullmatch(r"bare/[0-9a-f]{6}\.webp", n): continue   # 補圖本來就不在遊戲雲端
+            if re.fullmatch(r"bare/[0-9a-f]{12}\.webp", n): continue   # 補圖本來就不在遊戲雲端
             m = re.fullmatch(r"([0-9a-f]{32})\.(webp|png|jpg)", n)
             if not m: sys.exit(f"{p}:看不懂的檔名 {n},沒有記")
             d = z.read(n); h, x = m.groups(); f = os.path.join(ROOT, "b", h[:2], n)
